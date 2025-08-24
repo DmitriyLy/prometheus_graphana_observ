@@ -1,4 +1,17 @@
 services:
+
+  ubuntu-with-exporter:
+    build:
+      context: ./ubuntu_with_exporter
+    container_name: ubuntu_with_exporter
+    ports:
+      - "2222:22"
+      - "9100:9100"
+    networks:
+      - prom_graph_observ_net
+    volumes:
+      - ubuntu_with_exporter_usr_local_bin:/usr/local/bin
+
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
@@ -13,3 +26,6 @@ services:
 networks:
   prom_graph_observ_net:
     driver: bridge
+
+volumes:
+  ubuntu_with_exporter_usr_local_bin:
