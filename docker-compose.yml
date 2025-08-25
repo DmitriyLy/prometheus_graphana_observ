@@ -36,7 +36,7 @@ services:
     networks:
       - prom_graph_observ_net
     volumes:
-      - graphana_test_volume:/var/lib/grafana
+      - ./graphana_test_volume:/var/lib/grafana
 
 
 networks:
