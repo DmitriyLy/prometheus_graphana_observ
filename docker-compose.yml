@@ -23,6 +23,21 @@ services:
     networks:
       - prom_graph_observ_net
 
+  graphana:
+    image: grafana/grafana-oss:latest
+    container_name: graphana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    networks:
+      - prom_graph_observ_net
+    volumes:
+      - graphana_test_volume:/var/lib/grafana
+
 
 networks:
   prom_graph_observ_net:
@@ -30,3 +45,4 @@ networks:
 
 volumes:
   ubuntu_with_exporter_usr_local_bin:
+  graphana_test_volume:
