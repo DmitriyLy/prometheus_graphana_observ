@@ -22,7 +22,7 @@ public class EventProducerService {
     @Value("${event.topic}")
     private String topic;
 
-    @Scheduled(fixedRate = 2, timeUnit = TimeUnit.SECONDS)
+    @Scheduled(fixedRate = 4, timeUnit = TimeUnit.SECONDS)
     public void sendAutoEvent() {
         Event event = Event.newBuilder()
                 .setUid(UUID.randomUUID().toString())

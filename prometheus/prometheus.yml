@@ -21,13 +21,16 @@ scrape_configs:
       - targets: [ 'kafka-exporter:9308' ]
 
   - job_name: 'event-producer'
+    metrics_path: /actuator/prometheus
     static_configs:
       - targets: [ 'event-producer:8090' ]
 
   - job_name: 'event-consumer'
+    metrics_path: /actuator/prometheus
     static_configs:
       - targets: [ 'event-consumer:8091' ]
 
   - job_name: 'event-public-api'
+    metrics_path: /actuator/prometheus
     static_configs:
       - targets: [ 'public-api:8092' ]
