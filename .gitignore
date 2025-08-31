@@ -1,2 +1,3 @@
 .idea/
 graphana_test_volume/
+**/target/

@@ -211,7 +211,7 @@ services:
     ports:
       - "9187:9187"
     environment:
-      DATA_SOURCE_NAME: "postgresql://user:password@postgres:5432/events_db?sslmode=disable"
+      DATA_SOURCE_NAME: "postgresql://postgres:postgres@postgres:5432/events_db?sslmode=disable"
     depends_on:
       postgres:
         condition: service_healthy
@@ -231,7 +231,7 @@ services:
     restart: unless-stopped
     command:
       - "--kafka.server=kafka1:9092"
-      - "--kafka.server=kafka2:9093"
+#      - "--kafka.server=kafka2:9093"
 #      - "--kafka.server=kafka3:9094"
     depends_on:
       kafka1:
@@ -255,8 +255,6 @@ services:
       - "8090:8090"
     build:
       context: ./event-producer
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
     depends_on:
       kafka1:
         condition: service_healthy
@@ -265,6 +263,23 @@ services:
 #      kafka3:
 #        condition: service_healthy
       schema-registry:
+        condition: service_healthy
+    networks:
+      - prom_graph_observ_net
+
+  event-consumer:
+    image: event-consumer:latest
+    container_name: event-consumer
+    build:
+      context: ./event-consumer
+    ports:
+      - "8091:8091"
+    depends_on:
+      kafka1:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     networks:
       - prom_graph_observ_net

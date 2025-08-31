@@ -1,0 +1,44 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: event-consumer
+
+  kafka:
+    bootstrap-servers: kafka1:9092
+    consumer:
+      group-id: event-group
+    properties:
+      schema.registry.url: http://schema-registry:8081
+      specific.avro.reader: true
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://postgres:5432/events_db
+    username: postgres
+    password: postgres
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    prometheus:
+      enabled: true
+
+
+logging:
+  level:
+    net.dmly.event_consumer: INFO
+
